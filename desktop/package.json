@@ -1,0 +1,36 @@
+{
+  "name": "yc-suite-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "慧淞信息技术一体化企业管理系统 V1.0 - 桌面客户端（Electron 壳）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "pack:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.huisong.ycsuite",
+    "productName": "慧淞信息技术一体化企业管理系统 V1.0",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": [
+      "src/**/*",
+      "frontend-dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-${version}-setup.${ext}"
+    }
+  }
+}

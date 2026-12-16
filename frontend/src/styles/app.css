@@ -1,0 +1,274 @@
+/* ============================================================
+ * 全局视觉基线（V1.1 页面优化）
+ * 依赖 styles/tokens.css 的变量；只调视觉，不改交互与业务逻辑。
+ * 覆盖顺序：element-plus/dist/index.css → tokens.css → app.css
+ * ============================================================ */
+
+/* ---------- 1. Element Plus 主题对齐品牌色 ----------
+ * 选择器用 :root:root 提高一级（0,2,0）：Vite 打包后 element-plus 的 :root 可能排在我们后面，
+ * 同级选择器会被它盖回默认 #409eff（白字对比度 2.78 不过 AA，2026-12-16 axe 实测）。 */
+:root:root {
+  --el-color-primary: var(--brand);
+  --el-color-primary-light-3: #6d97ff;
+  --el-color-primary-light-5: #97b5ff;
+  --el-color-primary-light-7: #c1d3ff;
+  --el-color-primary-light-8: #d5e1ff;
+  --el-color-primary-light-9: #eaf0ff;
+  --el-color-primary-dark-2: #2656cc;
+
+  --el-color-success: var(--ok);
+  --el-color-warning: var(--warn);
+  --el-color-danger: var(--danger);
+  --el-color-error: var(--danger);
+  --el-color-info: var(--muted);
+
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink-2);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: #9aa8bd;
+
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-2);
+  --el-border-color-lighter: var(--line-2);
+  --el-fill-color-blank: var(--panel);
+  --el-fill-color-light: var(--panel-2);
+  --el-bg-color-page: var(--bg);
+
+  --el-border-radius-base: var(--r-sm);
+  --el-border-radius-small: var(--r-xs);
+  --el-font-family: var(--font-sans);
+  --el-font-size-base: var(--fs-14);
+
+  --el-box-shadow-light: var(--sh-sm);
+  --el-box-shadow: var(--sh-md);
+}
+
+/* ---------- 2. 基础 ---------- */
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+
+/* 细滚动条，避免右侧一条粗灰条打断面板 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d3dbe8; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #b9c4d6; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 3. 页面骨架 ---------- */
+.page {
+  padding: var(--sp-5) var(--sp-6) var(--sp-7);
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+/* 查询区：白卡 */
+.page > .filter {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4) var(--sp-4) var(--sp-1);
+  margin-bottom: var(--sp-3);
+  box-shadow: var(--sh-sm);
+}
+.page > .filter .el-form-item { margin-bottom: var(--sp-3); margin-right: var(--sp-4); }
+.page > .filter .el-form-item__label { color: var(--muted); font-weight: 500; }
+
+/* 操作条 */
+.page > .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.page > .toolbar .el-button + .el-button { margin-left: 0; }
+
+/* ---------- 4. 表格 ---------- */
+.page > .el-table,
+.page .table-card > .el-table {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-sm);
+  --el-table-border-color: var(--line-2);
+}
+.page .el-table th.el-table__cell {
+  background: var(--panel-2) !important;
+  color: var(--ink-2);
+  font-weight: 600;
+  height: 44px;
+}
+.page .el-table td.el-table__cell { height: 46px; }
+.page .el-table .el-table__row:hover > td.el-table__cell { background: #f6f9ff !important; }
+.page .el-table .cell { line-height: 1.5; }
+/* 金额列数字对齐，避免 1,280.00 和 48,000.00 错位 */
+.page .el-table .is-right .cell { font-variant-numeric: tabular-nums; }
+
+/* 分页 */
+.yc-pager {
+  margin: var(--sp-4) 0 var(--sp-1);
+  justify-content: flex-end;
+}
+
+/* ---------- 5. 组件微调 ---------- */
+.el-button { font-weight: 500; }
+.el-button--primary { box-shadow: 0 2px 6px rgba(47, 107, 255, 0.18); }
+.el-tag { border-radius: var(--r-pill); font-weight: 500; }
+.el-card { border-radius: var(--r-lg); border-color: var(--line); box-shadow: var(--sh-sm); }
+.el-dialog { border-radius: var(--r-lg); }
+.el-drawer { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.el-tabs__item { font-weight: 500; }
+.el-table__empty-block { min-height: 220px; }
+.el-table__empty-text { color: var(--muted); }
+.el-form-item__label { color: var(--ink-2); }
+
+/* 弹窗内表格不再重复卡片阴影 */
+.el-dialog .el-table { box-shadow: none; }
+
+/* ---------- 6. 移动端 ---------- */
+@media (max-width: 767px) {
+  .page { padding: var(--sp-3) var(--sp-3) var(--sp-6); }
+  .page > .filter { padding: var(--sp-3) var(--sp-3) 0; border-radius: var(--r-md); }
+  .page > .filter .el-form-item { margin-right: 0; width: 100%; }
+  .page > .filter .el-form-item__content { width: 100%; }
+  .page > .filter .el-input,
+  .page > .filter .el-select { width: 100% !important; }
+  .yc-pager { justify-content: center; }
+}
+
+
+/* ============================================================
+   7. 页面顶栏与筛选区统一（2026-12-12）
+   背景：老页面用 el-form inline、新页面用自定义 .bar，
+        两套写法视觉不一致（间距/对齐/换行行为不同）。
+        这里用全局规则把两者拉到同一套基准上，
+        不改模板结构，只在缺省处兜底。
+   ============================================================ */
+
+/* 7.1 页面顶栏：左侧筛选 + 右侧操作按钮 */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+.bar > .el-form,
+.bar > form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bar > .el-button,
+.bar > .el-button-group {
+  flex: none;
+}
+
+/* 7.2 筛选表单：行内项不要自带下边距，靠 bar 统一控制 */
+.bar .el-form--inline .el-form-item,
+.filter .el-form--inline .el-form-item {
+  margin-bottom: 0;
+  margin-right: var(--sp-3);
+}
+.bar .el-form--inline,
+.filter .el-form--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) 0;
+}
+
+/* 7.3 只有 el-form inline 没有外层的页面，也给一点呼吸 */
+.page > .el-form--inline:first-child {
+  margin-bottom: var(--sp-3);
+}
+.page > .el-form--inline:first-child .el-form-item {
+  margin-bottom: 0;
+}
+
+/* 7.4 筛选区的输入控件统一宽度节奏（避免每个页面随手写 180/200/220） */
+.bar .el-input,
+.bar .el-select,
+.bar .el-date-editor {
+  max-width: 100%;
+}
+
+/* 7.5 表格上的分页条统一 */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--sp-3);
+}
+
+/* 7.6 空状态高度统一，避免有的页面空表很矮有的很高 */
+.el-table__empty-block {
+  min-height: 200px;
+}
+.el-empty {
+  padding: var(--sp-8) 0;
+}
+
+/* 7.7 统计卡片（各业务页顶部数字块）统一 */
+.stats {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+}
+.stat .v {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-1);
+}
+.stat .k {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+
+
+/* 无障碍：只读给辅助技术看的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 备案号页脚内联 #9aa0a6 对比度 2.45：覆盖成可读颜色 */
+body > div:not(#app):has(> a[href*="beian.miit.gov.cn"]) {
+  color: #5b6b82 !important;
+}
+body > div:not(#app) a[href*="beian.miit.gov.cn"] {
+  color: #5b6b82 !important;
+}
+
+
+/* 键盘焦点：输入/选择/文本域的焦点边框兜底（Element Plus 默认只改 wrapper 边框色，浅色主题下不够明显） */
+.el-input__wrapper:focus-within,
+.el-select__wrapper:focus-within {
+  outline: 2px solid var(--primary, #4f46e5);
+  outline-offset: 1px;
+}
+.el-textarea__inner:focus-visible {
+  outline: 2px solid var(--primary, #4f46e5);
+  outline-offset: 1px;
+}

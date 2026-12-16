@@ -1,0 +1,3 @@
+-- 回滚：V20261216020000__fin_base
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8000 AND 8099;
+DROP TABLE IF EXISTS yc_fin_account;

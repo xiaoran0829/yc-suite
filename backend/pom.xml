@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.huisong</groupId>
+    <artifactId>yc-suite</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>yc-suite</name>
+    <description>慧淞信息技术一体化企业管理系统 V1.0</description>
+
+    <modules>
+        <module>yc-common</module>
+        <module>yc-framework</module>
+        <module>yc-modules</module>
+        <module>yc-api</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring-boot.version>3.2.5</spring-boot.version>
+        <mybatis-plus.version>3.5.7</mybatis-plus.version>
+        <jjwt.version>0.12.5</jjwt.version>
+        <hutool.version>5.8.27</hutool.version>
+        <!-- 与 spring-boot-dependencies 3.2.5 管理的版本对齐（BOM 只导入依赖管理，不导入属性，故在此显式声明） -->
+        <flyway.version>10.22.0</flyway.version>
+        <mysql.version>8.3.0</mysql.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!--
+              迁移命令入口（独立命令，不随应用启动）：在 backend/ 下执行
+                mvn flyway:info | flyway:validate | flyway:migrate
+              放在父 pom（packaging=pom、无业务依赖）上，避免为跑迁移去解析/安装各业务模块 jar；
+              迁移脚本本体仍放在 yc-api 的 classpath:db/migration（应用内也能感知）。
+              凭据一律走环境变量（运维生成的 yc-migrate.env，600，不入库），不落命令行/不进 git；
+              首选入口：code/deploy/flyway.sh（会解析 env 并做基线版本一致性自检）。
+            -->
+            <plugin>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-maven-plugin</artifactId>
+                <version>${flyway.version}</version>
+                <configuration>
+                    <url>${env.YC_DB_MIGRATE_URL}</url>
+                    <user>${env.YC_DB_MIGRATE_USER}</user>
+                    <password>${env.YC_DB_MIGRATE_PWD}</password>
+                    <locations>
+                        <location>filesystem:${project.basedir}/yc-api/src/main/resources/db/migration</location>
+                    </locations>
+                    <!-- 既有库已有表：基线化到「已应用的最高版本」，不重跑历史迁移 -->
+                    <baselineOnMigrate>true</baselineOnMigrate>
+                    <baselineVersion>20261012</baselineVersion>
+                    <!-- 防手滑：禁止 flyway:clean（会清空整个库） -->
+                    <cleanDisabled>true</cleanDisabled>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.flywaydb</groupId>
+                        <artifactId>flyway-mysql</artifactId>
+                        <version>${flyway.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.mysql</groupId>
+                        <artifactId>mysql-connector-j</artifactId>
+                        <version>${mysql.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <!--
+              Spring 从 6 起，@PathVariable/@RequestParam 不写 name 时靠编译期保留的方法参数名解析。
+              不打开 -parameters 会直接报 "Name for argument of type [java.lang.Long] not specified"，
+              接口一联调全是 500。这里统一给所有子模块打开，别再单独写注解名（写错了容易漏）。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <parameters>true</parameters>
+                </configuration>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+                <!-- Maven 默认 surefire 2.17 不认 JUnit5，统一固定到 3.x 才能真跑单测 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

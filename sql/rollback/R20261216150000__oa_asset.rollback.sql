@@ -1,0 +1,4 @@
+-- 回滚：V20261216150000__oa_asset
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8280 AND 8286;
+DROP TABLE IF EXISTS yc_asset_change;
+DROP TABLE IF EXISTS yc_asset;

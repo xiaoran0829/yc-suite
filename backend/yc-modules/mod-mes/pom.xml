@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.huisong</groupId>
+        <artifactId>yc-modules</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>mod-mes</artifactId>
+    <description>MES：工单、工艺、报工、设备、质量追溯</description>
+    <dependencies>
+        <dependency>
+            <groupId>com.huisong</groupId>
+            <artifactId>yc-framework</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 工单完工入库（生产 → 库存），mod-erp 在模块顺序里先于 mod-mes，不成环 -->
+        <dependency>
+            <groupId>com.huisong</groupId>
+            <artifactId>mod-erp</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>

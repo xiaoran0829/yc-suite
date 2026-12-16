@@ -1,0 +1,31 @@
+{
+  "brand": "慧淞科技",
+  "brandEn": "HUISONG TECHNOLOGY",
+  "subject": "丰都县慧淞信息技术中心",
+  "systems": [
+    {
+      "key": "yc-suite",
+      "name": "慧淞一体化企业管理系统",
+      "shortName": "一体化企业管理系统",
+      "desc": "客户、合同、协同办公一体化管理",
+      "icon": "/static/logo/mark_512.png",
+      "loginMode": "password",
+      "entryUrl": "https://your-domain.example/api/v1",
+      "home": "",
+      "webview": "https://your-domain.example/h5/",
+      "status": "available"
+    },
+    {
+      "key": "safety-timer",
+      "name": "安全员计时",
+      "shortName": "安全员计时",
+      "desc": "安全员作业计时与记录管理",
+      "icon": "/static/logo/mark_512.png",
+      "loginMode": "password",
+      "entryUrl": "",
+      "home": "",
+      "webview": "",
+      "status": "coming"
+    }
+  ]
+}

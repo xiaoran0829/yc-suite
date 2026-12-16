@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huisong.contract.mapper.CtContractMapper">
+
+    <!-- 合同列表字段，明细单独接口取，列表不 join 明细 -->
+    <sql id="contractColumns">
+        c.id, c.contract_no, c.contract_name, c.category, c.customer_id, c.customer_name,
+        c.amount, c.sign_date, c.start_date, c.end_date, c.owner_id, c.dept_id,
+        c.status, c.sign_type, c.create_time
+    </sql>
+
+    <select id="selectContractPage" resultType="com.huisong.contract.entity.CtContract">
+        SELECT <include refid="contractColumns"/>
+        FROM yc_ct_contract c
+        WHERE c.del_flag = 0
+        <if test="q.keyword != null and q.keyword != ''">
+            AND (c.contract_no LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR c.contract_name LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR c.customer_name LIKE CONCAT('%', #{q.keyword}, '%'))
+        </if>
+        <if test="q.category != null and q.category != ''">
+            AND c.category = #{q.category}
+        </if>
+        <if test="q.status != null">
+            AND c.status = #{q.status}
+        </if>
+        <if test="q.ownerId != null">
+            AND c.owner_id = #{q.ownerId}
+        </if>
+        <if test="q.minAmount != null">
+            AND c.amount &gt;= #{q.minAmount}
+        </if>
+        <if test="q.maxAmount != null">
+            AND c.amount &lt;= #{q.maxAmount}
+        </if>
+        <!-- 数据权限由拦截器生成，为空则不加限制 -->
+        <if test="dataScopeSql != null and dataScopeSql != ''">
+            AND ${dataScopeSql}
+        </if>
+        ORDER BY c.create_time DESC
+        <!-- 注意：MySQL 的 OFFSET 只吃整数常量或参数，写 `OFFSET #{a} * (#{b}-1)` 会 1064 语法错，
+             所以偏移量在 Java 侧算好（pageSize * (pageNum - 1)）再传进来 -->
+        LIMIT #{q.pageSize} OFFSET #{offset}
+    </select>
+
+    <select id="countContract" resultType="long">
+        SELECT COUNT(1)
+        FROM yc_ct_contract c
+        WHERE c.del_flag = 0
+        <if test="q.keyword != null and q.keyword != ''">
+            AND (c.contract_no LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR c.contract_name LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR c.customer_name LIKE CONCAT('%', #{q.keyword}, '%'))
+        </if>
+        <if test="q.category != null and q.category != ''">
+            AND c.category = #{q.category}
+        </if>
+        <if test="q.status != null">
+            AND c.status = #{q.status}
+        </if>
+        <if test="q.ownerId != null">
+            AND c.owner_id = #{q.ownerId}
+        </if>
+        <if test="q.minAmount != null">
+            AND c.amount &gt;= #{q.minAmount}
+        </if>
+        <if test="q.maxAmount != null">
+            AND c.amount &lt;= #{q.maxAmount}
+        </if>
+        <if test="dataScopeSql != null and dataScopeSql != ''">
+            AND ${dataScopeSql}
+        </if>
+    </select>
+
+    <select id="sumByStatus" resultType="map">
+        SELECT c.status AS status, COUNT(1) AS cnt, IFNULL(SUM(c.amount), 0) AS amount
+        FROM yc_ct_contract c
+        WHERE c.del_flag = 0 AND c.tenant_id = #{tenantId}
+        GROUP BY c.status
+    </select>
+</mapper>

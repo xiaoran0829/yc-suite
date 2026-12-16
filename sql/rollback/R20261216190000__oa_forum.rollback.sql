@@ -1,0 +1,4 @@
+-- 回滚：V20261216190000__oa_forum
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8320 AND 8323;
+DROP TABLE IF EXISTS yc_forum_reply;
+DROP TABLE IF EXISTS yc_forum;

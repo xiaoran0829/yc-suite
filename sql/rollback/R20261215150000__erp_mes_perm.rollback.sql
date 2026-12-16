@@ -1,0 +1,2 @@
+-- 回滚：V20261215150000__erp_mes_perm
+DELETE FROM yc_sys_menu WHERE id IN (7101,7102,7103,6101,6102,6103,6104);

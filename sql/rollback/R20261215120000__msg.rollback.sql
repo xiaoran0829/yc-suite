@@ -1,0 +1,2 @@
+-- 回滚：V20261215120000__msg
+DROP TABLE IF EXISTS yc_msg;

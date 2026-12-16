@@ -1,0 +1,36 @@
+# 生产环境配置（可提交；凭据一律从环境变量注入，禁止明文）
+# 启动：SPRING_PROFILES_ACTIVE=prod（或 --spring.profiles.active=prod）
+# env：/etc/yc-suite/yc-app.env（600，勿入库）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 生产：不给默认值 → 缺 env 直接启动失败，避免静默连错库
+    url: "${YC_DB_URL}"
+    username: "${YC_DB_USER}"
+    password: "${YC_DB_PWD}"
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  data:
+    redis:
+      host: ${YC_REDIS_HOST:127.0.0.1}
+      port: ${YC_REDIS_PORT:6379}
+      database: ${YC_REDIS_DB:0}
+      password: ${YC_REDIS_PWD:}
+
+mybatis-plus:
+  configuration:
+    # 生产关闭 MyBatis SQL 日志（覆盖 application.yml 的 StdOutImpl）
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: info
+    com.huisong: info
+
+yc:
+  upload:
+    storage: local
+    # 绝对路径，避免随 WorkingDirectory 漂移
+    local-path: /opt/yc-suite/uploads

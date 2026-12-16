@@ -1,0 +1,4 @@
+-- 回滚：V20261216090000__oa_kb
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8220 AND 8225;
+DROP TABLE IF EXISTS yc_kb_doc;
+DROP TABLE IF EXISTS yc_kb_category;

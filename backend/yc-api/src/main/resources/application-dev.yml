@@ -1,0 +1,22 @@
+# 开发环境配置（可提交；凭据一律从环境变量注入，禁止明文）
+# 开发机 env：/etc/yc-suite/yc-app.env（勿入库）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "${YC_DB_URL:jdbc:mysql://127.0.0.1:3306/yc_suite?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}"
+    username: "${YC_DB_USER:yc_app}"
+    password: "${YC_DB_PWD:}"
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  data:
+    redis:
+      host: ${YC_REDIS_HOST:127.0.0.1}
+      port: ${YC_REDIS_PORT:6379}
+      database: ${YC_REDIS_DB:0}
+      password: ${YC_REDIS_PWD:}
+
+logging:
+  level:
+    com.huisong: debug

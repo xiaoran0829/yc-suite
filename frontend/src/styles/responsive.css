@@ -1,0 +1,232 @@
+/* ============================================================
+ * 移动端适配（单一套响应式，不维护两套）
+ * 断点：<768px = 移动；>=768px = 桌面
+ * 仅前端样式，不涉及任何后端/配置
+ * 方案：横向滚动 + 操作列固定（不做卡片式）
+ * ============================================================ */
+
+@media (max-width: 767px) {
+  /* 布局：flex 子项默认 min-width:auto 会被内容撑开 → 收窄为 0，
+     让表格自己在容器内横滚（而不是把整页撑宽） */
+  .yc-layout,
+  .yc-layout > .el-container,
+  .el-main {
+    min-width: 0;
+  }
+
+  .el-main {
+    padding: 8px !important;
+    overflow-x: auto;
+  }
+
+  /* 表格：横向滚动（列 min-width 之和 > 容器 → 触发 body-wrapper 横滚；
+     操作列 `fixed="right"` 常驻右侧，不被滚走） */
+  .el-main .el-table {
+    font-size: 13px;
+  }
+  .el-main .el-table .el-table__body-wrapper,
+  .el-main .el-table .el-scrollbar__wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* 单元格不换行 → 列宽稳定、按钮不错行 */
+  .el-main .el-table .cell {
+    white-space: nowrap;
+  }
+
+  /* 查询表单：行内改竖排占满；**只作用于输入控件**，按钮不被拉伸（修「按钮错位」） */
+  .filter .el-form-item {
+    display: block;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+  .filter .el-form-item__content {
+    width: 100%;
+  }
+  .filter .el-form-item__content > .el-input,
+  .filter .el-form-item__content > .el-select,
+  .filter .el-form-item__content > .el-tree-select,
+  .filter .el-form-item__content > .el-date-editor,
+  .filter .el-form-item__content > .el-cascader {
+    width: 100% !important;
+  }
+  /* 查询/重置按钮：保持原宽度、整体右对齐 */
+  .filter .el-form-item:last-child {
+    text-align: right;
+  }
+  .filter .el-form-item:last-child .el-form-item__content {
+    justify-content: flex-end;
+  }
+
+  /* 弹窗宽度统一由下方「移动端弹窗/抽屉」段控制（92vw），这里只留消息框 */
+  .el-message-box {
+    width: 92% !important;
+    max-width: 92vw;
+  }
+
+  /* 分页：换行居中，收起 sizes/jump 避免溢出 */
+  .el-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .el-pagination .el-pagination__sizes,
+  .el-pagination .el-pagination__jump {
+    display: none;
+  }
+
+  /* 工具条：允许换行；输入控件占满一行，按钮保持原宽 */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .toolbar > .el-input,
+  .toolbar > .el-select,
+  .toolbar > .el-tree-select,
+  .toolbar > .el-date-editor {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+ * 移动端补丁（第 25 轮）
+ * 问题：顶部面包屑与搜索框在同一行，390px 下重叠（"工作台"被裁成"工...台"）
+ * ============================================================ */
+@media (max-width: 767px) {
+  /* 手机上不显示面包屑：屏幕太窄，当前页在侧栏高亮已足够 */
+  .yc-crumb {
+    display: none !important;
+  }
+
+  .yc-header-left {
+    flex: 0 0 auto;
+  }
+
+  .yc-header-right {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .yc-search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* 表头文字允许换行，避免"合同名称"被裁成"合同名" */
+  .el-main .el-table th .cell {
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* 工具栏按钮允许换行，不撑破容器 */
+  .toolbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .toolbar .tip {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+
+/* ============================================================
+ * 移动端弹窗/抽屉（第 26 轮）
+ * 问题：组件里写死 width="520px"/size="520px"，390px 屏直接溢出
+ * 做法：全局覆盖成 92vw，不动每个组件的 width 属性
+ * ============================================================ */
+@media (max-width: 767px) {
+  .el-dialog {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    margin: 5vh auto !important;
+  }
+
+  .el-drawer {
+    width: 92vw !important;
+  }
+
+  /* 表单 label 收窄，给输入框留空间 */
+  .el-form-item__label {
+    width: 82px !important;
+  }
+
+  /* 弹窗底部按钮允许换行，避免两个按钮挤成一条 */
+  .el-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* 表格里的图片/预览弹窗内边距收窄 */
+  .el-dialog__body {
+    padding: 12px !important;
+  }
+}
+
+
+/* 弹窗内的表格同样要能横滑（原本只对 .el-main 里的表格生效） */
+@media (max-width: 767px) {
+  .el-dialog .el-table,
+  .el-drawer .el-table {
+    font-size: 12.5px;
+  }
+  .el-dialog .el-table .el-table__body-wrapper,
+  .el-dialog .el-table .el-scrollbar__wrap,
+  .el-drawer .el-table .el-table__body-wrapper,
+  .el-drawer .el-table .el-scrollbar__wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .el-dialog .el-table .cell,
+  .el-drawer .el-table .cell {
+    white-space: nowrap;
+  }
+}
+
+
+/* 弹窗内表格不得撑破弹窗：容器限宽 + 表格自己横滚 */
+@media (max-width: 767px) {
+  .el-dialog__body {
+    overflow-x: hidden;
+  }
+  .el-dialog .el-table,
+  .el-drawer .el-table {
+    max-width: 100%;
+    width: 100% !important;
+  }
+  .el-dialog .el-table__inner-wrapper,
+  .el-drawer .el-table__inner-wrapper {
+    max-width: 100%;
+  }
+}
+
+
+/* ============================================================
+ * 触屏优化（第 27 轮）
+ * 手机上没有"悬停"概念，hover 样式会在点完后残留高亮，看起来像选中了
+ * ============================================================ */
+@media (hover: none) {
+  .app:hover,
+  .card:hover,
+  .stat:hover,
+  .el-button:hover,
+  .el-menu-item:hover,
+  .el-table__row:hover > td {
+    transform: none !important;
+    box-shadow: none !important;
+    background-color: inherit !important;
+  }
+
+  /* 给点按一个明确反馈（比 hover 更符合触屏习惯） */
+  .app:active {
+    transform: scale(0.97);
+    transition: transform 0.08s;
+  }
+}
+

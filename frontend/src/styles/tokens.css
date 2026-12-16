@@ -1,0 +1,213 @@
+/* ============================================================
+ * 设计 token（OA 界面基线 v1.0）
+ * 来源：workspace-feishu-ops/projects/oa-suite-ui-2026-10-09/00-design-baseline.html
+ *       sha256 f22c04f0cb3e4be4b401285b7fa7d65f339e19572c12f5ec6754b69f280cc353
+ * 口径：取值全部来自基线，不新造色值；本文件只做「定义 + 作用域覆盖」，
+ *       不改 Element Plus 全局主题（全局主色覆盖需单独评审）。
+ * 用法：容器加 class="wf-tokens" → 该子树内 Element Plus 主色/语义色对齐基线。
+ * ============================================================ */
+
+:root {
+  /* 品牌 */
+  --brand: #2f6bff;
+  --brand-2: #38bdf8;
+  --brand-3: #a5b4fc;
+  --brand-ink: #1d4ed8;
+  --brand-soft: rgba(47, 107, 255, 0.1);
+  --grad-brand: linear-gradient(135deg, #2f6bff, #38bdf8);
+
+  /* 中性 */
+  --ink: #16233a;
+  --ink-2: #43536b;
+  --muted: #5b6b82;
+  --line: #e7ecf4;
+  --line-2: #f0f4fa;
+  --bg: #f4f7fb;
+  --panel: #fff;
+  --panel-2: #f8fafd;
+  --side-1: #101a30;
+  --side-2: #16233f;
+  --auth: #0b1424;
+
+  /* 语义 */
+  --ok: #12b76a;
+  --ok-text: #027a48;
+  --ok-soft: rgba(18, 183, 106, 0.12);
+  --warn: #f79009;
+  --warn-text: #b54708;
+  --warn-soft: rgba(247, 144, 9, 0.14);
+  --danger: #f04438;
+  --danger-text: #b42318;
+  --danger-soft: rgba(240, 68, 56, 0.12);
+
+  /* 圆角 */
+  --r-2xs: 3px;
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* 阴影 */
+  --sh-sm: 0 1px 2px rgba(16, 26, 48, 0.06);
+  --sh-md: 0 8px 24px rgba(16, 26, 48, 0.08);
+  --sh-pop: 0 30px 70px rgba(4, 10, 24, 0.45);
+  --sh-brand: 0 8px 20px rgba(47, 107, 255, 0.3);
+
+  /* 间距（4 基准） */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+
+  /* 字体 */
+  --font-sans: 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-17: 17px;
+  --fs-23: 23px;
+  --fs-28: 28px;
+  --lh-base: 1.5;
+}
+
+/* 作用域内对齐 Element Plus 主题变量（仅该子树生效，不污染全局） */
+.wf-tokens {
+  --el-color-primary: var(--brand);
+  --el-color-primary-light-3: #6d97ff;
+  --el-color-primary-light-5: #97b5ff;
+  --el-color-primary-light-7: #c1d3ff;
+  --el-color-primary-light-8: #d5e1ff;
+  --el-color-primary-light-9: #eaf0ff;
+  --el-color-primary-dark-2: #2656cc;
+
+  --el-color-success: var(--ok);
+  --el-color-warning: var(--warn);
+  --el-color-danger: var(--danger);
+  --el-color-error: var(--danger);
+  --el-color-info: var(--muted);
+
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink-2);
+  --el-text-color-secondary: var(--muted);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-2);
+  --el-bg-color-page: var(--bg);
+  --el-fill-color-blank: var(--panel);
+
+  --el-border-radius-base: var(--r-sm);
+  --el-border-radius-small: var(--r-xs);
+  --el-font-family: var(--font-sans);
+}
+
+/* ============================================================
+ * 可配置主题（2026-12-11 加）
+ * 由 useSiteConfig 在运行时写入 :root，客户在「系统设置」改完即生效。
+ * 下面的值只是兜底默认。
+ * ============================================================ */
+:root {
+  --primary: #2f6bff;          /* 主题主色，与 --brand 统一（原来 #4f46e5 与 --brand 打架） */
+  --primary-soft: #edf3ff;     /* 主色浅底（选中态） */
+  --radius-card: 12px;         /* 卡片圆角 */
+  --sidebar-w: 224px;          /* 侧栏展开宽度 */
+  --font-base: 14px;           /* 正文字号 */
+  --topbar-h: 56px;
+}
+
+/* 主色联动：Element Plus 主色变量跟随 --primary
+ * :root:root 用于压过 element-plus 自带的 :root（打包顺序问题会被它盖回默认主色） */
+:root:root,
+.wf-tokens {
+  --el-color-primary: var(--primary);
+  --brand: var(--primary);
+  --brand-soft: var(--primary-soft);
+  --brand-ink: var(--primary);
+}
+
+body {
+  font-size: var(--font-base);
+}
+
+/* ============================================================
+ * 响应式基线（2026-12-11）
+ * 断点：1440 / 1200 / 1024 / 768
+ * 布局层负责，页面层不改 media query。
+ * ============================================================ */
+
+/* 侧栏宽度由变量驱动，窄屏自动收窄 */
+@media (max-width: 1200px) {
+  :root { --sidebar-w: 200px; }
+}
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 64px; }
+}
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; --font-base: 14px; }
+}
+
+/* 表格窄屏横向滚动，首列 sticky */
+@media (max-width: 1024px) {
+  .el-table { font-size: 13.5px; }
+  .el-table th:first-child,
+  .el-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: inherit;
+  }
+}
+
+/* 表单窄屏：label 上置 */
+@media (max-width: 768px) {
+  .el-form--label-left .el-form-item,
+  .el-form--label-right .el-form-item {
+    display: block;
+  }
+  .el-form-item__label {
+    float: none !important;
+    display: block !important;
+    text-align: left !important;
+    padding: 0 0 4px !important;
+    width: auto !important;
+  }
+  .el-form-item__content { margin-left: 0 !important; }
+}
+
+/* 弹窗窄屏改全屏 sheet */
+@media (max-width: 768px) {
+  .el-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    top: 0 !important;
+    height: 100vh !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .el-dialog__body { flex: 1; overflow-y: auto; }
+  .el-overlay-dialog { display: flex; align-items: stretch; }
+}
+
+/* 触控目标最小 44px */
+@media (max-width: 768px) {
+  .el-button { min-height: 40px; }
+  .el-menu-item { height: 46px; line-height: 46px; }
+  .el-input__inner { height: 40px; }
+}
+
+/* 隐藏桌面专用元素 */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}
+

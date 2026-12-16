@@ -1,0 +1,54 @@
+# ---- Java / Maven ----
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+*.log
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+dist-ssr/
+unpackage/
+.DS_Store
+*.local
+# unplugin 自动生成的类型声明（构建产物）
+auto-imports.d.ts
+components.d.ts
+
+# ---- 本地环境与密钥（严禁入库）----
+application-local.yml
+application-dev-local.yml
+.env
+.env.*
+!.env.example
+
+# ---- 运行产物 ----
+logs/
+uploads/
+*.pid
+
+# desktop (Electron) build artifacts
+desktop/frontend-dist/
+desktop/release/
+
+# 本地验证实例独立测试 env（绝不入仓；勿含生产凭证）
+deploy/verify/yc-local-test.env
+
+# ---- 工作草稿（迁移草稿/历史导出，禁入库）----
+drafts/
+
+# ---- 本地打包/离线构建产物 ----
+frontend/dist-offline/
+build/

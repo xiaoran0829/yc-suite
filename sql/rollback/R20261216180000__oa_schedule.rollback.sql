@@ -1,0 +1,3 @@
+-- 回滚：V20261216180000__oa_schedule
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8310 AND 8313;
+DROP TABLE IF EXISTS yc_schedule;

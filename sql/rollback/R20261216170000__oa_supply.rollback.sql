@@ -1,0 +1,4 @@
+-- 回滚：V20261216170000__oa_supply
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8300 AND 8304;
+DROP TABLE IF EXISTS yc_supply_record;
+DROP TABLE IF EXISTS yc_supply;

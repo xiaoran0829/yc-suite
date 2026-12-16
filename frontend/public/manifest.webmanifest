@@ -1,0 +1,22 @@
+{
+  "name": "慧淞协同办公平台",
+  "short_name": "慧淞协同",
+  "description": "一体化协同管理平台：OA、流程、合同、进销存、财务",
+  "start_url": "/desktop",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F6FA",
+  "theme_color": "#4F46E5",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "待办审批", "url": "/wf/todo" },
+    { "name": "消息中心", "url": "/system/message" },
+    { "name": "工作台", "url": "/desktop" }
+  ]
+}

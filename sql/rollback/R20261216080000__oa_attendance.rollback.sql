@@ -1,0 +1,3 @@
+-- 回滚：V20261216080000__oa_attendance
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8210 AND 8214;
+DROP TABLE IF EXISTS yc_attendance;

@@ -1,0 +1,89 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  application:
+    name: yc-suite
+  profiles:
+    # 默认 dev（开发/演练）；生产用 SPRING_PROFILES_ACTIVE=prod 或 --spring.profiles.active=prod
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  # ddl 归属：迁移由运维用专用账号执行，应用账号无 DDL → 默认关闭自动迁移
+  # 命令入口：code/deploy/flyway.sh（info / validate / migrate）
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    # 与 pom（flyway-maven-plugin）、code/deploy/flyway.sh 三处同值：既有库基线版本 = 已应用的最高迁移版本
+    baseline-version: 20261012
+    clean-disabled: true
+    validate-on-migrate: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 200MB
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.huisong.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境别开 SQL 日志，这里 dev 打开方便排查
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+
+yc:
+  # 多租户隔离（MyBatis-Plus TenantLineInnerInterceptor）；回退开关 YC_TENANT_ENABLED=false
+  tenant:
+    enabled: ${YC_TENANT_ENABLED:false}
+  # 跨域白名单（安装包会注入实际访问地址；默认只放本机开发端口 + 生产域名）
+  cors:
+    allowed-origins: \${YC_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  # 首次启动初始化（库里没有用户时创建 admin；密码由安装包注入）
+  init:
+    admin-password: ${YC_ADMIN_PWD:}
+  # 授权（license）：文件不配则按社区版（20 用户）运行
+  license:
+    path: ${YC_LICENSE_PATH:./license.lic}
+    public-key: ${YC_LICENSE_PUBKEY:MCowBQYDK2VwAyEAz0IS+hApcu9Nf3hR+5smsDU0iQTUVKrB0EQ+W3jBN+k=}
+  # 企业微信应用消息（不配置则只发站内信；密钥只走环境变量，不进库）
+  wecom:
+    corp-id: ${YC_WECOM_CORPID:}
+    agent-id: ${YC_WECOM_AGENTID:}
+    secret: ${YC_WECOM_SECRET:}
+  # 密钥务必用环境变量覆盖：YC_JWT_SECRET
+  jwt:
+    secret: ${YC_JWT_SECRET:please-change-this-secret-in-prod-32bytes-min}
+    access-ttl: 7200000
+    refresh-ttl: 604800000
+  upload:
+    # 存储方式：local / minio
+    storage: local
+    local-path: ./uploads
+  # 登录失败限流（账号 + IP 双维度；阈值均可经环境变量覆盖）
+  # 口径：账号 5 次失败/15min → 锁 15min；IP 30 次/5min → 锁 5min（参考 既有安全基线）
+  security:
+    login-limit:
+      enabled: ${YC_LOGIN_LOCK_ENABLED:true}
+      fail-max: ${YC_LOGIN_FAIL_MAX:5}
+      fail-window: ${YC_LOGIN_FAIL_WINDOW:15m}
+      lock-duration: ${YC_LOGIN_LOCK_DURATION:15m}
+      ip-fail-max: ${YC_LOGIN_IP_FAIL_MAX:30}
+      ip-fail-window: ${YC_LOGIN_IP_WINDOW:5m}
+      ip-lock-duration: ${YC_LOGIN_IP_LOCK_DURATION:5m}
+      # 计数存储：redis（默认，生产已启用）/ memory（兜底/单实例）
+      store: ${YC_LOGIN_LIMIT_STORE:redis}
+      # IP 白名单（内测 NAT/办公出口豁免；支持精确 IP 与 IPv4 CIDR，逗号分隔）
+      ip-whitelist: ${YC_LOGIN_IP_WHITELIST:}

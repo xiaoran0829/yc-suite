@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.huisong</groupId>
+        <artifactId>yc-suite</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>yc-modules</artifactId>
+    <packaging>pom</packaging>
+    <description>业务域模块聚合</description>
+
+    <modules>
+        <module>mod-system</module>
+        <module>mod-workflow</module>
+        <module>mod-oa</module>
+        <module>mod-contract</module>
+        <module>mod-crm</module>
+        <module>mod-erp</module>
+        <module>mod-mes</module>
+        <module>mod-fin</module>
+    </modules>
+</project>

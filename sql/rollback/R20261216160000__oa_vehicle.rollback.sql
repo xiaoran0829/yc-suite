@@ -1,0 +1,4 @@
+-- 回滚：V20261216160000__oa_vehicle
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8290 AND 8295;
+DROP TABLE IF EXISTS yc_vehicle_apply;
+DROP TABLE IF EXISTS yc_vehicle;

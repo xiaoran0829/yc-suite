@@ -1,0 +1,4 @@
+-- 回滚：V20261216140000__form_designer
+DELETE FROM yc_sys_menu WHERE id BETWEEN 8270 AND 8276;
+DROP TABLE IF EXISTS yc_form_data;
+DROP TABLE IF EXISTS yc_form_def;

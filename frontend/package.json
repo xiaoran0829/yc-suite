@@ -1,0 +1,32 @@
+{
+  "name": "yc-suite-pc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "慧淞信息技术一体化企业管理系统 V1.0 - PC 管理端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test:graph": "rm -rf .tmp-test && tsc tests/wfGraph.selftest.ts --module commonjs --target es2020 --moduleResolution node --outDir .tmp-test --skipLibCheck && node .tmp-test/tests/wfGraph.selftest.js",
+    "preview": "vite preview",
+    "lint:ui": "bash scripts/check-ui-rules.sh",
+    "verify": "vue-tsc --noEmit && bash scripts/check-ui-rules.sh",
+    "audit:menu": "node scripts/audit-menu-routes.mjs"
+  },
+  "dependencies": {
+    "@antv/x6": "2.19.2",
+    "axios": "^1.7.2",
+    "element-plus": "^2.7.5",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.31",
+    "vue-router": "^4.4.0",
+    "vuedraggable": "^4.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "typescript": "^5.4.5",
+    "unplugin-auto-import": "^0.17.6",
+    "unplugin-vue-components": "^0.27.0",
+    "vite": "^5.3.3",
+    "vue-tsc": "^2.0.22"
+  }
+}

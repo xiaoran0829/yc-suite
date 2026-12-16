@@ -1,0 +1,44 @@
+{
+  "pages": [
+    {
+      "path": "pages/portal/index",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "系统入口" }
+    },
+    {
+      "path": "pages/login/index",
+      "style": { "navigationBarTitleText": "登录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/webview/index",
+      "style": { "navigationBarTitleText": "" }
+    },
+    {
+      "path": "pages/approval/todo",
+      "style": {
+        "navigationBarTitleText": "待办审批",
+        "enablePullDownRefresh": true,
+        "onReachBottomDistance": 80
+      }
+    },
+    {
+      "path": "pages/approval/detail",
+      "style": { "navigationBarTitleText": "审批详情" }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": { "navigationBarTitleText": "我的" }
+    }
+  ],
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#2b6cb0",
+    "list": [
+      { "pagePath": "pages/approval/todo", "text": "待办" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff"
+  }
+}

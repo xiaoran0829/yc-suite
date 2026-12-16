@@ -1,0 +1,15 @@
+# 第三方与开源组件登记（NOTICE）
+
+本项目为自研系统，仅在以下场景引用开源组件，均遵守对应许可证；核心业务代码为原创。
+
+| 组件 | 用途 | 许可证 |
+| --- | --- | --- |
+| Spring Boot | 应用框架 | Apache-2.0 |
+| MyBatis-Plus | ORM | Apache-2.0 |
+| Vue 3 / Vite | 前端框架与构建 | MIT |
+| Element Plus | PC 端 UI 组件库 | MIT |
+| uni-app | 多端框架 | Apache-2.0 |
+| Electron | 桌面端壳 | MIT |
+| Redis / MySQL | 中间件与数据库 | BSD / GPL(仅部署，不修改分发) |
+
+> 本清单随依赖变更同步维护（M1 基线，后续增量补充）。

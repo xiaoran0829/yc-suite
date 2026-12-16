@@ -1,0 +1,35 @@
+{
+  "name": "慧淞信息技术一体化企业管理系统 V1.0",
+  "appid": "wxb38c523a2f7ea528",
+  "description": "移动审批 / 看板",
+  "versionName": "1.0.0",
+  "versionCode": 100,
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "distribute": {
+      "android": {
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>"
+        ]
+      },
+      "ios": {},
+      "sdkConfigs": {}
+    }
+  },
+  "mp-weixin": {
+    "appid": "wxb38c523a2f7ea528",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "router": {
+      "base": "/h5/",
+      "mode": "hash"
+    }
+  },
+  "vueVersion": "3"
+}

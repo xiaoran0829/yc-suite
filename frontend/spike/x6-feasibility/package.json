@@ -1,0 +1,20 @@
+{
+  "name": "x6-feasibility-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "P1 spike: AntV X6 在 Vue3+Vite 下可行性（不并入主应用）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5199 --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@antv/x6": "^2.18.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "vite": "^5.3.3",
+    "vue": "^3.4.31"
+  }
+}
