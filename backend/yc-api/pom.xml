@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.huisong</groupId>
         <artifactId>yc-suite</artifactId>
-        <version>1.0.0</version>
+        <version>1.2.0</version>
     </parent>
 
     <artifactId>yc-api</artifactId>
@@ -16,42 +16,42 @@
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-system</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-workflow</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-oa</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-contract</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-crm</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-erp</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-mes</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-fin</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <!-- 运行时 JDBC 驱动（编译期按 driver-class-name 字符串加载，不会提前报错） -->
         <dependency>

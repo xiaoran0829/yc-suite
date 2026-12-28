@@ -1,8 +1,8 @@
 {
   "name": "yc-suite-desktop",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "慧淞信息技术一体化企业管理系统 V1.0 - 桌面客户端（Electron 壳）",
+  "description": "慧淞信息技术一体化企业管理系统 V1.2 - 桌面客户端（Electron 壳）",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "com.huisong.ycsuite",
-    "productName": "慧淞信息技术一体化企业管理系统 V1.0",
+    "productName": "慧淞信息技术一体化企业管理系统 V1.2",
     "asar": true,
     "directories": { "output": "release" },
     "files": [

@@ -56,6 +56,7 @@ services:
       YC_ADMIN_PWD: ${YC_ADMIN_PWD}
       YC_CORS_ORIGINS: ${YC_CORS_ORIGINS}
       YC_LICENSE_PATH: /app/license.lic
+      YC_UPLOAD_LOCAL_PATH: /app/uploads
       TZ: Asia/Shanghai
       JAVA_OPTS: -Xms256m -Xmx768m
     volumes:

@@ -33,4 +33,4 @@ yc:
   upload:
     storage: local
     # 绝对路径，避免随 WorkingDirectory 漂移
-    local-path: /opt/yc-suite/uploads
+    local-path: "${YC_UPLOAD_LOCAL_PATH:/opt/yc-suite/uploads}"

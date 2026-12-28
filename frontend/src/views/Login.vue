@@ -69,7 +69,7 @@
         </div>
 
         <footer class="brand-footer">
-          <span>YC Suite · V1.0</span>
+          <span>YC Suite · V1.2</span>
           <span class="footer-dot" aria-hidden="true"></span>
           <span>渝ICP备2026024738号</span>
         </footer>
@@ -164,7 +164,7 @@
       </div>
 
       <footer class="login-footer">
-        © 2026 慧淞信息技术 · YC Suite V1.0
+        © 2026 慧淞信息技术 · YC Suite V1.2
       </footer>
     </section>
   </main>

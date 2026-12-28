@@ -1,9 +1,11 @@
-# YC Suite 社区版（慧淞信息技术一体化企业管理系统）
+# YC Suite V1.2 社区版（慧淞信息技术一体化企业管理系统）
 
 > 面向中小微企业的私有化一体化管理系统：OA 办公协同、审批流、合同、客户 CRM、进销存 ERP、生产 MES、财务与系统管理。
 > 技术栈：Spring Boot 3 + MyBatis-Plus + MySQL 8 + Redis / Vue 3 + Vite + Element Plus / uni-app / Electron。
 
 本仓库为 **社区版** 源码，采用 **AGPL-3.0** 许可证；商业版（闭源授权）另提供。
+
+V1.2 的下载安装方式见[官网下载页](https://hskj.net/download.html)，发行改动见[版本说明](docs/RELEASE-V1.2.md)。
 
 ## 社区版与商业版的区别
 

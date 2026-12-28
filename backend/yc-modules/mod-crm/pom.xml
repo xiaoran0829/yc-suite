@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.huisong</groupId>
         <artifactId>yc-modules</artifactId>
-        <version>1.0.0</version>
+        <version>1.2.0</version>
     </parent>
     <artifactId>mod-crm</artifactId>
     <description>CRM：客户、线索、商机、跟进、报价、公海</description>
@@ -14,7 +14,7 @@
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>yc-framework</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>

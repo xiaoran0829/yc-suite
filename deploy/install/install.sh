@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# YC Suite 一键安装脚本（社区版 / 专业版通用）
+# YC Suite 社区版安装脚本
 #
 # 用法：
 #   sudo ./install.sh                     # 默认装到 /opt/yc-suite，端口 80
@@ -14,14 +14,19 @@ set -euo pipefail
 
 APP_NAME="YC Suite"
 APP_DIR="/opt/yc-suite"
+DIR_SPECIFIED=0
 HTTP_PORT="80"
 DRY_RUN=0
 PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --dir) APP_DIR="$2"; shift 2 ;;
-    --port) HTTP_PORT="$2"; shift 2 ;;
+    --dir)
+      [ "$#" -ge 2 ] && [ -n "$2" ] || { echo '--dir 需要目录参数' >&2; exit 2; }
+      APP_DIR="$2"; DIR_SPECIFIED=1; shift 2 ;;
+    --port)
+      [ "$#" -ge 2 ] || { echo '--port 需要端口参数' >&2; exit 2; }
+      HTTP_PORT="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help)
       sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \?//'
@@ -32,6 +37,9 @@ done
 
 say() { printf '\033[1;34m[YC]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[YC] 失败：\033[0m%s\n' "$*" >&2; exit 1; }
+[[ "$HTTP_PORT" =~ ^[0-9]{1,5}$ ]] && (( 10#$HTTP_PORT >= 1 && 10#$HTTP_PORT <= 65535 )) || die '端口必须在 1 到 65535 之间'
+HTTP_PORT=$((10#$HTTP_PORT))
+umask 077
 
 # ---------- 1. 环境检查 ----------
 if [ "$DRY_RUN" = 1 ]; then
@@ -48,8 +56,15 @@ FREE_MB=$(df -Pm "$(dirname "$APP_DIR")" 2>/dev/null | awk 'NR==2{print $4}' || 
 [ "${FREE_MB:-0}" -ge 3000 ] || say "警告：剩余磁盘不足 3G（当前 ${FREE_MB}MB），数据库增长可能受影响"
 
 # ---------- 2. 生成目录与口令 ----------
-[ "$DRY_RUN" = 1 ] && APP_DIR="./yc-install-dryrun"
+if [ "$DRY_RUN" = 1 ]; then
+  if [ "$DIR_SPECIFIED" = 0 ]; then
+    APP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/yc-install-dryrun.XXXXXXXX")
+  elif [ -e "$APP_DIR" ] || [ -L "$APP_DIR" ]; then
+    die '模拟安装要求使用新目录'
+  fi
+fi
 mkdir -p "$APP_DIR"/{data/mysql,data/redis,logs,app}
+APP_DIR=$(cd "$APP_DIR" && pwd -P)
 say "安装目录：$APP_DIR"
 
 rand() { openssl rand -hex 48 2>/dev/null | head -c "${1:-24}"; }
@@ -59,9 +74,6 @@ if [ -f "$APP_DIR/.env" ]; then
   # shellcheck disable=SC1091
   . "$APP_DIR/.env"
 else
-  # 访问地址（用于 CORS 白名单与安装完成提示）
-  SRV_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
-  [ -n "\${SRV_IP:-}" ] || SRV_IP=127.0.0.1
   # 访问地址（用于 CORS 白名单与安装完成提示）
   SRV_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
   [ -n "${SRV_IP:-}" ] || SRV_IP=127.0.0.1

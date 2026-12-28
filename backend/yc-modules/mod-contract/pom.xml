@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.huisong</groupId>
         <artifactId>yc-modules</artifactId>
-        <version>1.0.0</version>
+        <version>1.2.0</version>
     </parent>
 
     <artifactId>mod-contract</artifactId>
@@ -16,12 +16,12 @@
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>yc-framework</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>com.huisong</groupId>
             <artifactId>mod-workflow</artifactId>
-            <version>1.0.0</version>
+            <version>1.2.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
